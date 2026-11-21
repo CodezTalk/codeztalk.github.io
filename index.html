@@ -1,47 +1,274 @@
 <!DOCTYPE html>
-<html>
+<html lang="ar" dir="rtl">
 <head>
-  <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>القرآن الكريم بدون نت – بأصوات نخبة من القراء</title>
+    <meta name="description"
+          content="استمع إلى القرآن الكريم بأصوات نخبة من القراء، دون إنترنت، واختر تطبيق قارئك المفضل.">
+    <script>
+        // ===== قائمة القراء: عدّل هنا فقط (أضف أو احذف أو غيّر الترتيب) =====
+        // name    : اسم القارئ كما يظهر في الصفحة
+        // photo   : رابط صورة القارئ (يُفضّل صورة مربعة). لو تُرك فارغًا يظهر حرف الاسم الأول
+        // package : اسم الحزمة (applicationId) فيتكوّن رابط Google Play تلقائيًا
+        // link    : بديل عن package: رابط تحميل كامل (يُقدَّم على package لو وُجد)
+        // لو لا package ولا link يظهر الزر "قريبًا"
+window.RECITERS = [
+  { name: "محمد صديق المنشاوى", photo: "lprtF3qBhxWd35b5fOOqsNH6VZZ31kX1ccG6QT2G5J5h6bkye6B7jk75L5yFVV-44YM", package: "codetalk.offline.menshawi", huawei: "C108433723" },
+  { name: "محمود خليل الحصرى", photo: "iA1tE2z6_-DV0AsWJ-Q-qripVaGmzUpZ8RPseN6wDXkINn5pFD4K5nfbhqzCkMf8Lg", package: "codeztalk.quraan.hosary", huawei: "C108433501" },
+  { name: "عبدالباسط عبدالصمد", photo: "c1j-mFnRK1M_ppDzZvWGuVoviBMfsv7kqE1uL54kRlQJwXbIHfc6zmV_YmbdZPGEunQ", package: "codeztalk.quraan.abdelbaset", huawei: "C108433657" },
+  { name: "على الحذيفى", photo: "Y-Zun33i1w460k_mwDUmKPRStvFLb7bNXatFKFPZzcE-RstaKocAl-PTnWrgwoBosg", package: "codeztalk.quraan.hozefy", huawei: "C108433837" },
+  { name: "عبدالرحمن السديس", photo: "le0-KEo0xtiZfkWyCLvcuGMN1FT0gfll-Rz7E_wzfQ2eiu5gEMYKJ8NQJS7nJUSue3cn", package: "codetalk.offline.sudes", huawei: "C105606331" },
+  { name: "ماهر المعيقلي", photo: "Osu9y9Mfoq11YJwjK7R_h06uxc0H_w8kmmk7gQ7zsyUGA_FTc-Rb95vl1ytak-haLGM", package: "codeztalk.quraan.maher", huawei: "C105580641" },
+  { name: "فارس عباد", photo: "O59-lOcSvIT34p-QVyOekasesEZA_LnsqtEB75UrpIVO63EtT1YLwgYDoro-8uEDE20", package: "codeztalk.quraan.fares", huawei: "C108433353" },
+  { name: "إدريس أبكر", photo: "lcnRQ6dJKesJkY5umeIMgttnP9XjdCfcZ-OVlnnWMcOZC7FIAi9Rc-ZN2GL2xAiKJg", package: "codeztalk.quraan.idris", huawei: "C108433361" },
+  { name: "خالد الجليل", photo: "szVgkBGhcQq3IOVlD7JdDDjck4wcpC4_sHFxit9ufKtSbCoK1Hgt-9rPMNwV-XefnBZv", package: "codeztalk.quraan.jaleel", huawei: "C108432983" },
+  { name: "محمود علي البنا", photo: "l2epV8BKbWPL6wrw3uRhT4_ZTDdexPUMEm4amBblnVaGPCYGbMVd6LIIsNoulgiKW-tV", package: "codeztalk.quraan.elbana", huawei: "C108433365" },
+  { name: "سعود الشريم", photo: "gu_bpgyumquMcP2VtxA5MYdmsI36JT9UD7cI7z3C5L8njSqzDHX4qnAJSoh23tJm5HHF", package: "codeztalk.quraan.elsherem", huawei: "C108433637" },
+  { name: "أحمد نعينع", photo: "Ku9YmkdMbEbT7kF4-qca9DhF5f1IcxkkBPCiHhgyB0u0XxaFOegDl7ftxHCzSptIygA", package: "codeztalk.quraan.anuinaa", huawei: "C108433507" },
+  { name: "محمد جبريل", photo: "R6rYS04ZXjG1kLp5-Xj7URN7slJrpzjvTZ0Zzm5_HW-1WYCpt97sFc5Cw3MzO1wxyH8", package: "codeztalk.quraan.mgebril", huawei: "C108433519" },
+  { name: "سعد الغامدي", photo: "S-aGnanjXuyu-WwW3NdoXWgUxTyFTUsWqiwJj8W8W77_y0rBHXNlNDx8Uc058E0ox2t8", package: "codeztalk.quraan.ghamedi", huawei: "C108433529" },
+  { name: "عادل الكلباني", photo: "yEBYKqE47SYXsX_Q60t2IOm1w7MTgEVF4D1sX2KKEOd-EArPhkhJqgXCpIuvKeTkzFU", package: "codeztalk.quraan.alkalbani", huawei: "C108433533" },
+  { name: "علی بن عبدالله جابر", photo: "PyD_kxfVRGbnSX9c6ZdzM6IbsYn069bn8R_Hqnt8V72YGqxriFd2eJY23sx9dxdsJw", package: "codeztalk.quraan.aligaber", huawei: "C108433641" },
+  { name: "محمد محمود الطبلاوي", photo: "x218J1MOihv2WQ8DH5pQt07I4O-UrfRMe7u8LCICFBBnfDeLoA6pd1wushTd2s09cQ", package: "codeztalk.quraan.eltblawy", huawei: "C108433653" },
+  { name: "مصطفى اسماعيل", photo: "xABYSp4NPaQRIc5Mz28J4X3EUjPFyZJa8MvuY0G_QtBzhSs4BiqAtbNOs6rIKloJLyg", package: "codeztalk.quraan.mostafaismael", huawei: "C108433663" },
+  { name: "صلاح بو خاطر", photo: "g7kxzPC9kXRPxtrQAZcmrFgYt-kmydQ9yLk38DTwrKxfcxMc7Mctv9rUNBCPJHTTv8k", package: "codeztalk.quraan.salahbukhatir", huawei: "C108433665" },
+  { name: "توفيق الصائغ", photo: "IDiqhTQL_Hh1C8BLUb_d1ElSQOWjxm62veTWWvGITBjq3-bzHlxSjU59nopnvPhF5ig", package: "codeztalk.quraan.tawfikassayegh", huawei: "C108433671" },
+  { name: "ياسين الجزائري", photo: "HoPGw3sJwNT6A1SVItseu4tFmHwGf2pXcORASi9dqJFNAVsY8RqxjfXzVEyCQgSuCQ", package: "codeztalk.quraan.yassenaljazairi", huawei: "C108433677" },
+  { name: "مشاري بن راشدالعفاسي", photo: "LR4sOgL4-mm4cHg8WsQ9P2vDtl25z4VfmYzegfPB2M6i_nZt9a7yCdTHmdXd7xJVnTfj", package: "codeztalk.quraan.afasi", huawei: "C108433679" },
+  { name: "أحمد بن علي العجمي", photo: "LJBF5Rck6HTPfiN87A7NoGmmVLNy9b-XF5VkUn90JLQcQZHOe_E6aTlyVh0um3X4Bg", package: "codeztalk.quraan.elagamy", huawei: "C108433685" },
+  { name: "ياسر الدوسري", photo: "FLMwyQLZm_oyl28g3pHWF__eNBJW7NzT_6dEAOqOSg6uM1h_rLoIG0_auoZSq4jVY3E", package: "codeztalk.quraan.dossari", huawei: "C108433689" },
+  { name: "ناصر القطامي", photo: "iQyeaZaNCyEHJ1w-EQLUcej4A18Xu8wtOFin5PlpbaGxxmUIlOxnIGZ6iyqzeuZjdw", package: "codeztalk.quraan.elqatamy", huawei: "C108433693" },
+  { name: "وديع اليمني", photo: "UFD-8HNlg6JhejJsAXDJ35jmWrtToZZ8GrG1Wp8UBB2gJLEJxF2YXB5m1kWiXTC1MQ", package: "codeztalk.quraan.wadialyamani", huawei: "C108433697" },
+  { name: "عبد الله عواد الجهني", photo: "pfykwmMib-tNcy7asQmilGgHS7rdmbhnsLzP_jUnOVaFubnO8YT71tDOdrVFafdUasg", package: "codeztalk.quraan.aawadaljuhani", huawei: "C108433705" },
+  { name: "عبد الودود حنيف", photo: "P7GLz7G_LdZx5-CUSinRxh9A-lnR_aoe2mx-01UVIp0BkecCmKL58y9jL1bK3N3Wmfw", package: "codeztalk.quraan.abdulwadudhaneef", huawei: "C108433711" },
+  { name: "عبد الرحمن العوسي", photo: "zSVWSvxu8r1KrUc54_T25PE_d4njFJcjcJSq5wg_rD3H8F_fBGZopWO3Y4vqZUrZ_vs", package: "codeztalk.quraan.abdulrahmanaloosi", huawei: "C108433717" },
+  { name: "أبو بكر الشاطري", photo: "7R_WBl7_wLvJO6Hg1cZNQzYm5CyUp0k6o7ZrZv88e5GdloNj-LZYToyFu7o72NiBIqg", package: "codeztalk.quraan.shatri", huawei: "C108433719" },
+  { name: "حمد سنان", photo: "-dy7uxVCxigY2fKIFBTcYCCSzoZr-fYfKZWaW5VvqEmSZIVoKTVv0ubEJYIY-BQ2tqs", package: "codeztalk.quraan.sinan", huawei: "C108433741" },
+  { name: "محمد أيوب", photo: "4VBKYi2MyNclidn8So_Z8BRVpCR9K7cFh-sRj7A67AYdOLgTuJan0RjGQBaJjnE6iw", package: "codeztalk.quraan.ayyub", huawei: "C108433745" },
+  { name: "محمد كريم سعيد راجح", photo: "Pk_v7vVMQGQLmhfQW8C_dCcXbYS89IqxmIt6drd2ymlhzoa91E1wk05eHNquSY5mK70", package: "codeztalk.quraan.rajeh", huawei: "C108433747" },
+  { name: "يحيى حوى", photo: "76sImcGVWpqqdjxXjhYBVf1Oc8e4lFlBMHAEBZyy6HRUysVvSjJdP9KC7Oga5wmu4Ig", package: "codeztalk.quraan.hawwa", huawei: "C108433753" },
+  { name: "الفاتح محمد الزبير", photo: "BwdltPTiVCovrV2hGw71qymLWEZqSQDkgQo-Dmq_UBxKT0JplVg5YAoxjDGx5eBvcCc", package: "codeztalk.quraan.zubair", huawei: "C108433757" },
+  { name: "الزين محمد أحمد", photo: "qBkYWhiIUoWUCmbhih46hwbUqAW7mn5kQJFDeZMqeef__QcQ42RtizhYoUoIrgTHcA8", package: "codeztalk.quraan.alzain", huawei: "C108433761" },
+  { name: "إبراهيم الأخضر", photo: "DQzLIwUA_Hhh-Yhhzhbh_x5mnHR8ucv_zXouLe6FVZ0hF8f5s8uSzk2BM3oWA_D-cfaL", package: "codeztalk.quraan.akhdar", huawei: "C108433767" },
+  { name: "نبيل الرفاعي", photo: "VXIeXi-T8_u0Sp0iyeFutz59RtSXnMk0lrefsjZX1vXrunMHbE98t6Y_gfjRu073Iw", package: "codeztalk.quraan.arrifai", huawei: "C108433771" },
+  { name: "صلاح الهاشم", photo: "YiZwccHawJ6BCMfkgg7OV8NU8SEjfLnDHqCvXcDC_0ebXA7A3GbKuHvMypL2DpwU8kaH", package: "codeztalk.quraan.alhashem", huawei: "C108433775" },
+  { name: "العيون الكوشي", photo: "chisl-F4otohTScJFJQ2qtG_xLdaZw6mLKupHP5oUBj0-ZUp9dhHbndhsry4SenRxpk", package: "codeztalk.quraan.elkouchi", huawei: "C108433779" },
+  { name: "مصطفى رعد العزاوي", photo: "wI3Dnc8jr2DBHi4tJ-NsDZMHpL_7q4aVZajFBVTIAmihDUVIO_3Os4iRcISDNhnIgps", package: "codeztalk.quraan.alazzawi", huawei: "C108433783" },
+  { name: "أحمد خضر الطرابلسي", photo: "RwG-NzoY-rb5cMGISwRZ6PEao8lsPky2NNeH8xo2XVyxOStOnDf2cWrXH6zGKngK9sT8", package: "codeztalk.quraan.altarabulsi", huawei: "C108433787" },
+  { name: "عمر القزابري", photo: "oMeRxZNjSbGlmLtM5KHQ9XRgvObKuSGcw6WF9bLaYe8zdflrjmgs6YiUyOQVuCwS3gir", package: "codeztalk.quraan.alkazabri", huawei: "C108433821" },
+  { name: "جمال شاكر عبد الله", photo: "mqLhAs1pFKbQvKHSRuKeG7E0XhzZmDq2V0EzuOGNhWKfRcL4KY9bTfVd-YJEobDkYt8", package: "codeztalk.quraan.jamalshaker", huawei: "C108433791" },
+  { name: "محمد سعيد خياط", photo: "8OGneOT1vAH-417g6FxjFr6oBTXejiuQLCpa2kiiBCQSPW22x1sF5KszSwAWFvzPxrc", package: "codeztalk.quraan.khayat", huawei: "C108433793" },
+  { name: "محمد رشاد الشريف", photo: "GUkDzJuuhQEsyT8GS59_pLpb7NXDZe10Qkhn27eKEBbB7iU9rvfYMbeUnFhRn2fdFQ", package: "codeztalk.quraan.alsharif", huawei: "C108433797" },
+  { name: "أبو عبد الله منير التونسي", photo: "9lOcvE0S5HbsxW40Q8EUNWm4WdSxO_bzjYol0_tehTcwDhMMh1LXkpE3oezvnuCxdYM", package: "codeztalk.quraan.eltounsi", huawei: "C108433801" },
+  { name: "عبدالله بن محمد المطرود", photo: "KnND48B1y8nwjP_RpVIQDrmaWFt5xWljJJ8hAnUMO9IFaXmUlJMw3Dsf_31Qv_uN-sCg", package: "codeztalk.quraan.almatroud", huawei: "C108540001" },
+  { name: "ممدوح عبدالله الهاشمى", photo: "LVKxNU6avRbsGFsn_5Waum_YlpF5691Rf6HZ3_VawC4asvZmZD4jqd3oqB_WAfjTfgY", package: "codeztalk.quraan.mamdouh", huawei: "" },
+  { name: "محمد صديق المنشاوى جزء قد سمع (المعلم)", photo: "02BPzyeYx5BhRWx-ymd7HjHQ9BlGS-usPKSyIuXCbx5dcojAO6cTg2tm2vdDjJ6Faw", package: "codeztalk.muallim.menshawi.qadsamea", huawei: "" },
+  { name: "محمد صديق المنشاوى جزء تبارك (المعلم)", photo: "rNbrEYG1_0h5wd6VGQXPDqEhVKzITx-Rz7K4sZdWs_oM5Jf-bUuT3jV_TLojxokN0Zw", package: "codeztalk.muallim.menshawi.tabarak", huawei: "" },
+  { name: "محمد صديق المنشاوى جزء عم (المعلم)", photo: "Ay28amwDRB2pCfHnVq887voMj3e_a5gm5tbdcWUfJtd0cjb2I111_dllJlY8yY2_xt0", package: "codeztalk.muallim.menshawi.amma", huawei: "" },
+  { name: "محمود خليل الحصرى جزء قد سمع (المعلم)", photo: "88RC0yZN3iyK2_ObF2enHoGt7g3JnQoeNVMnoLKu4_lr8oSoBlI5dedldLZCmsb7rQ", package: "codeztalk.muallim.hossary.qadsamea", huawei: "" },
+  { name: "محمود خليل الحصرى جزء تبارك (المعلم)", photo: "Gy6thKQrsyUDglcVJgNI2gp7Cuc9vj5Ce0uB6BHHN99j2dktIlTqRvncqWLFOLQf3w", package: "codeztalk.muallim.hossary.tabarak", huawei: "" },
+  { name: "محمود خليل الحصرى جزء عم (المعلم)", photo: "Z2xPEk4JI5p853m8Ur6DC2zfKVioxcX7kXlLpQHzcSsNKZm7usft116AsG8yrLZBJ0Tu", package: "codeztalk.muallim.hossary.amma", huawei: "" },
+];
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;800&display=swap"
+          rel="stylesheet">
+    <style>
+        :root{--bg:#F5F2E9;--ink:#16224A;--mut:#55608A;--card:#FFFDF8;--line:#E2DCC4;--em:#244195;--gold:#B2841C;--hero:#162D6E;--cream:#F4EBD6;--teal:#00BFB9}
+        @media (prefers-color-scheme:dark){:root{--bg:#0A1230;--ink:#E9E6D8;--mut:#A9B4D8;--card:#101C45;--line:#263A7A;--em:#4667C7;--gold:#D9B25F;--hero:#0A1745}}
+        *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,"Segoe UI",Tahoma,sans-serif;font-size:18px;line-height:2}
+        .w{max-width:1100px;margin:0 auto;padding:0 22px}.am{font-family:Amiri,"Traditional Arabic",serif}
+        header{background:var(--hero);color:var(--cream);position:relative;overflow:hidden;text-align:center;padding:76px 0 84px}
+        header::before{content:"";position:absolute;inset:0;opacity:.14;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cg fill='none' stroke='%23D9B25F' stroke-width='1.4'%3E%3Crect x='20' y='20' width='50' height='50'/%3E%3Crect x='20' y='20' width='50' height='50' transform='rotate(45 45 45)'/%3E%3Ccircle cx='45' cy='45' r='7'/%3E%3C/g%3E%3C/svg%3E")}
+        header::after{content:"";position:absolute;left:50%;top:-160px;width:760px;height:760px;margin-left:-380px;border-radius:50%;background:radial-gradient(circle,rgba(217,178,95,.28),rgba(217,178,95,0) 62%)}
+        header .w{position:relative;z-index:1}.verse{font-size:clamp(30px,5vw,52px);line-height:1.8;color:#E6C77E;margin:0 0 6px}
+        .orn{display:flex;align-items:center;justify-content:center;gap:14px;margin:6px 0 22px}.orn i{display:block;width:90px;height:2px;background:linear-gradient(90deg,transparent,#D9B25F)}.orn i:last-child{transform:scaleX(-1)}
+        header h1{font-size:clamp(28px,4.4vw,44px);margin:0 0 12px;font-weight:800;line-height:1.5}header p{margin:0 auto 30px;max-width:36em;color:#CFD8F2;font-size:20px}
+        .btn{display:inline-block;background:#D9B25F;color:#162D6E;font-weight:800;padding:12px 32px;border-radius:40px;text-decoration:none;font-size:18px}
+        .btn:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #D9B25F;outline-offset:3px}.srch:focus{border-color:var(--teal,#00BFB9)}
+        section{padding:64px 0 6px}h2{font-family:Amiri,serif;font-size:clamp(30px,4vw,40px);line-height:1.5;margin:0 0 8px;text-align:center;color:var(--em)}@media (prefers-color-scheme:dark){h2{color:#E6C77E}}
+        .sub{text-align:center;color:var(--mut);margin:0 auto 28px;max-width:34em}
+        .tools{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;margin-bottom:30px}
+        .srch{width:100%;max-width:380px;padding:11px 20px;border-radius:40px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit}.cnt{color:var(--mut);font-size:16px}
+        .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px}
+        .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 16px 22px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+        .ph{width:124px;height:124px;border-radius:50%;border:4px solid var(--gold);padding:4px;box-shadow:0 0 0 6px rgba(178,132,28,.12),0 10px 22px rgba(22,45,110,.22);background:var(--card);margin-bottom:10px}
+        .ph img,.ph b{width:100%;height:100%;border-radius:50%;object-fit:cover;display:flex;align-items:center;justify-content:center}.ph b{background:linear-gradient(140deg,#244195,#162D6E);color:#E6C77E;font:700 52px Amiri,serif}
+        .card h3{margin:0;font-family:Amiri,serif;font-size:25px;line-height:1.5}.card small{color:var(--mut);font-size:15px;margin-bottom:8px}
+        .dl{display:inline-block;padding:7px 24px;border-radius:30px;background:var(--em);color:#F4EBD6;text-decoration:none;font-weight:500;font-size:16px}.dl.off{background:transparent;color:var(--mut);border:1px dashed var(--line)}
+        .empty{display:none;text-align:center;color:var(--mut)}
+        .about{max-width:820px;margin:0 auto}.about p{margin:0 0 16px}
+        .feat{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:4px 34px}.feat li{position:relative;padding:8px 34px 8px 0;border-bottom:1px solid var(--line);font-size:17.5px;line-height:1.8}
+        .feat li::before{content:"";position:absolute;right:2px;top:15px;width:15px;height:15px;background:var(--gold);transform:rotate(45deg);border-radius:3px;box-shadow:0 0 0 3px rgba(178,132,28,.22)}
+        .dua{margin:44px auto 0;max-width:820px;text-align:center;border:1.5px solid var(--gold);border-radius:26px;padding:34px 30px;background:var(--card);position:relative}
+        .dua h3{font-family:Amiri,serif;font-size:32px;margin:0 0 10px;color:var(--em)}@media (prefers-color-scheme:dark){.dua h3{color:#E6C77E}}.dua p{margin:0 0 14px}.dua .am{font-size:24px;line-height:2;color:var(--gold)}
+        footer{padding:44px 0 54px;text-align:center;color:var(--mut);font-size:15.5px}
+        @media (max-width:700px){body{font-size:17px}.feat{grid-template-columns:1fr}header{padding:56px 0 62px}}
 
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
+.disclaimer {
+    margin: 35px auto 0;
+    padding: 32px 25px 22px;
+    text-align: center;
+    background: #f8f7f2;
+    border: 1px solid #e9e3d4;
+    border-radius: 18px;
+    color: #596174;
+}
 
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+.disclaimer-icon {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #162d6e;
+    color: #d9b25f;
+    font-size: 23px;
+}
 
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
-  -->
-<!--  <base href="/">-->
-    <base href="https://codeztalk.github.io">
+.disclaimer h3 {
+    color: #162d6e;
+    font-size: 19px;
+    margin: 0 0 15px;
+}
 
-  <meta charset="UTF-8">
-  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
+.disclaimer p {
+    max-width: 760px;
+    margin: 0 auto 12px;
+    font-size: 14px;
+    line-height: 2;
+}
 
-  <!-- iOS meta tags & icons -->
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="sadakat">
-  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+.contact-link {
+    display: inline-block;
+    margin: 10px 0 18px;
+    color: #162d6e;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    direction: ltr;
+}
 
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="favicon.png"/>
+.contact-link:hover {
+    color: #b28a38;
+}
 
-  <title>قرآن كريم</title>
-  <link rel="manifest" href="manifest.json">
+.disclaimer .copyright {
+    padding-top: 16px;
+    border-top: 1px solid #e5e0d5;
+    color: #929292;
+    font-size: 12px;
+}
+
+
+    </style>
 </head>
 <body>
-  <script src="flutter_bootstrap.js" async></script>
+<header>
+    <div class="w"><p class="verse am">﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾</p>
+        <div class="orn"><i></i>
+            <svg width="26" height="26" viewBox="0 0 34 34">
+                <g fill="#D9B25F">
+                    <rect x="6" y="6" width="22" height="22"/>
+                    <rect x="6" y="6" width="22" height="22" transform="rotate(45 17 17)"/>
+                </g>
+                <circle cx="17" cy="17" r="4.5" fill="#162D6E"/>
+            </svg>
+            <i></i></div>
+        <h1>القرآن الكريم بصوت من تحب من القراء</h1>
+        <p>تطبيقات تلاوة بأصوات نخبة من القراء، تستمع فيها إلى القرآن الكريم في أي وقت ومن أي مكان،
+            دون إنترنت.</p><a class="btn" href="#reciters">اختر قارئك</a></div>
+</header>
+<main class="w">
+    <section id="reciters"><h2>اختر قارئك وحمّل تطبيقه</h2>
+        <p class="sub">لكل قارئ تطبيق خاص به، بنفس البساطة ونفس الخصائص.</p>
+        <div class="tools"><input class="srch" id="q" type="search" placeholder="ابحث عن قارئ"
+                                  aria-label="ابحث عن قارئ"><span class="cnt" id="cnt"></span></div>
+        <div class="grid" id="grid"></div>
+        <p class="empty" id="empty">لا يوجد قارئ بهذا الاسم.</p></section>
+    <section>
+        <div class="about"><h2>عطّر قلبك بآيات القرآن الكريم</h2>
+            <p>اجعل للقرآن الكريم مكانًا في يومك، ولآيات الله نورًا يرافق قلبك أينما كنت. مع تطبيقات
+                القرآن الكريم بدون نت، استمع إلى التلاوة بصوت القارئ الذي تحب، وعِش لحظات من السكينة
+                والخشوع مع آيات الذكر الحكيم، في أي وقت ومن أي مكان، دون الحاجة إلى الاتصال
+                بالإنترنت.</p>
+            <p>بين مشاغل الحياة وضجيج الأيام، تبقى آيات القرآن الكريم ملاذًا للقلوب وطمأنينة للنفوس.
+                افتح التطبيق، واختر السورة التي تحب الاستماع إليها، واترك قلبك يتدبر كلام الله، سواء
+                كنت في منزلك أو في طريقك أو قبل نومك.</p>
+            <p>حرصنا على أن يكون التطبيق بسيطًا وسهل الاستخدام، لتصل إلى السور التي تحبها وتستمتع
+                بالتلاوة دون تعقيد، مع مجموعة من الخصائص التي تجعل تجربة الاستماع أكثر راحة
+                ومرونة.</p>
+            <h2 style="margin-top:38px">مميزات التطبيقات</h2>
+            <ul class="feat">
+                <li>الاستماع إلى القرآن الكريم بصوت القارئ دون الحاجة إلى الإنترنت.</li>
+                <li>إمكانية تنزيل السورة بجودة عالية.</li>
+                <li>تشغيل التلاوات في أي وقت ومن أي مكان.</li>
+                <li>تصميم بسيط وأنيق يسهل استخدامه.</li>
+                <li>إمكانية تشغيل السور بالتتابع أو عشوائيًا.</li>
+                <li>تشغيل القرآن الكريم في الخلفية أثناء استخدام تطبيقات أخرى.</li>
+                <li>الاستماع إلى التلاوات مع إغلاق شاشة الهاتف.</li>
+                <li>دعم التحكم في التشغيل من خلال سماعة الرأس.</li>
+                <li>إمكانية التحكم في سرعة تشغيل التلاوة.</li>
+                <li>التخطي للأمام أو للخلف بمقدار 10 ثوانٍ.</li>
+                <li>الانتقال إلى أي موضع في السورة بسهولة من خلال شريط التقدم.</li>
+            </ul>
+        </div>
+    </section>
+    <div class="dua"><h3>اجعل القرآن أنيس قلبك</h3>
+        <p>ليس أجمل من يوم يبدأ بآيات الله، ولا أطيب من قلب يجد سكينته في تلاوة القرآن الكريم. اصطحب
+            معك كلام الله أينما ذهبت، واستمع إلى السور التي تحبها دون إنترنت وفي كل الأوقات.</p>
+        <p class="am">نسأل الله العظيم أن يجعل القرآن الكريم ربيع قلوبنا، ونور صدورنا، وجلاء
+            أحزاننا، وأن يتقبل منا هذا العمل، ويجعله خالصًا لوجهه الكريم، وصدقة جارية لكل من ساهم في
+            نشر كتابه.<br>اللهم اجعلنا من أهل القرآن الذين هم أهلك وخاصتك.</p></div>
+</main>
+
+<section class="disclaimer">
+    <div class="disclaimer-icon">©</div>
+
+    <h3>إخلاء المسؤولية وحقوق المحتوى</h3>
+
+    <p>
+        جميع حقوق التلاوات والتسجيلات الصوتية المعروضة داخل التطبيقات
+        محفوظة لأصحابها من القراء والجهات المنتجة أو المالكة لها،
+        ولا ندّعي ملكية هذه التسجيلات أو حقوقها الصوتية.
+    </p>
+
+    <p>
+        نحرص على إتاحة القرآن الكريم بصوت نخبة من القراء وتسهيل الوصول
+        إلى تلاواتهم والاستماع إليها، مع احترام حقوق أصحاب المحتوى.
+    </p>
+
+    <p>
+        لأي استفسار أو ملاحظة تتعلق بالمحتوى الصوتي أو حقوق استخدامه،
+        يُرجى التواصل معنا عبر البريد الإلكتروني:
+    </p>
+
+    <a class="contact-link" href="mailto:prog.mahmoudnassar@gmail.com">
+        ✉ MahmoudNassar
+    </a>
+
+    <div class="copyright">
+        © <span id="disclaimer-year"></span> جميع الحقوق محفوظة
+    </div>
+</section>
+
+<footer>
+    <div class="w">نسألكم الدعاء &#10086; تطبيقات القرآن الكريم بدون نت</div>
+</footer>
+<script>
+    const R=(window.RECITERS||[]).filter(r=>r&&r.name),grid=document.getElementById("grid"),q=document.getElementById("q"),cnt=document.getElementById("cnt"),emp=document.getElementById("empty");
+    const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+    function url(r){return r.link||(r.package?"https://play.google.com/store/apps/details?id="+encodeURIComponent(r.package):"")}
+    function card(r){const u=url(r),init=esc(r.name.trim().charAt(0));
+     const ph=r.photo?`<img src="https://play-lh.googleusercontent.com/${esc(r.photo)}=w240-h480-rw" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<b>${init}</b>'">`:`<b>${init}</b>`;
+     return `<article class="card" data-n="${esc(r.name)}"><div class="ph">${ph}</div><h3>${esc(r.name)}</h3><small>القرآن الكريم بدون نت</small>${u?`<a class="dl" href="${esc(u)}" target="_blank" rel="noopener">حمّل التطبيق</a>`:`<span class="dl off">قريبًا</span>`}</article>`}
+    grid.innerHTML=R.map(card).join("");cnt.textContent=R.length?R.length+" قارئ":"";
+    q.addEventListener("input",()=>{const v=q.value.trim();let n=0;grid.querySelectorAll(".card").forEach(c=>{const s=c.dataset.n.includes(v);c.style.display=s?"":"none";if(s)n++});emp.style.display=n?"none":"block"});
+    document.getElementById("disclaimer-year").textContent = new Date().getFullYear();
+</script>
 </body>
-
-<style>
-  body {
-    background-color: #030303;
-  }
-</style>
-
-
 </html>
